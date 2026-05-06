@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DevOps Project</title>
+  <style>
+    body { font-family: Arial; margin: 40px; background: #f5f5f5; }
+    h1 { color: #2c3e50; }
+    .card { background: white; padding: 15px; margin: 10px 0;
+            border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .done { color: green; font-weight: bold; }
+    .pending { color: orange; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🚀 My DevOps Project</h1>
+  <p id="status">Connecting...</p>
+  <h2>Tasks:</h2>
+  <div id="tasks"></div>
+  <script>
+    fetch('http://localhost:5000/health')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('status').innerText = '✅ Backend: ' + d.status;
+      });
+
+    fetch('http://localhost:5000/api/tasks')
+      .then(r => r.json())
+      .then(tasks => {
+        document.getElementById('tasks').innerHTML = tasks.map(t =>
+          `<div class="card">
+            <span class="${t.done ? 'done' : 'pending'}">
+              ${t.done ? '✅' : '⏳'} ${t.task}
+            </span>
+          </div>`
+        ).join('');
+      });
+  </script>
+</body>
+</html>
